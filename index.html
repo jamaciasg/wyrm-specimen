@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive specimen for Wyrm Oldstyle Pro, a four-style serif family derived from Sorts Mill Goudy.">
+  <link rel="preload" href="WyrmOldstylePro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="WyrmOldstylePro-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="WyrmOldstylePro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="WyrmOldstylePro-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Wyrm Oldstyle Pro — Type Specimen</title>
+  <style>
+    /* ============================================================
+       FONTS — lightweight WOFF2 web subsets (originals stay private)
+       ============================================================ */
+    @font-face { font-family:"Wyrm Oldstyle Pro"; src:url("WyrmOldstylePro-Regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Wyrm Oldstyle Pro"; src:url("WyrmOldstylePro-Italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+    @font-face { font-family:"Wyrm Oldstyle Pro"; src:url("WyrmOldstylePro-Bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Wyrm Oldstyle Pro"; src:url("WyrmOldstylePro-BoldItalic.woff2") format("woff2"); font-weight:700; font-style:italic; font-display:swap; }
+
+    /* ============================================================
+       DESIGN TOKENS — one tight palette per theme
+       ============================================================ */
+    :root {
+      color-scheme: light;
+      --paper:#fbfcff;
+      --surface:#ffffff;
+      --surface-soft:#eef2f9;
+      --ink:#14213a;
+      --muted:#465673;
+      --royal:#102a5c;
+      --gold:#9c7734;
+      --gold-text:#80611f;
+      --rule:#d5ddeb;
+      --grain:rgba(20,33,58,.045);
+      --essay-wash:linear-gradient(135deg,rgba(255,255,255,.97),rgba(244,247,252,.9) 58%,#e8eef7);
+      --essay-mark:rgba(16,42,92,.06);
+      --hero-ink:#ffffff;
+      --hero-subtle:#e0e8f5;
+      --hero-accent:#f4dfaa;
+      --btn-active-bg:#102a5c;
+      --btn-active-fg:#ffffff;
+      --btn-hover-bg:#e9eff9;
+      --focus:#9a7937;
+      --link:#866523;
+      --serif:"Wyrm Oldstyle Pro","Iowan Old Style","Palatino Linotype",Georgia,serif;
+      --sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper:#070b16;
+      --surface:#0d1526;
+      --surface-soft:#0b1426;
+      --ink:#f2f5fb;
+      --muted:#c0cadb;
+      --royal:#16294f;
+      --gold:#f0cf72;
+      --gold-text:#f0cf72;
+      --rule:#52617d;
+      --grain:rgba(222,228,239,.05);
+      --essay-wash:linear-gradient(135deg,rgba(255,255,255,.05),rgba(17,31,57,.94) 58%,#101a30);
+      --essay-mark:rgba(226,204,139,.075);
+      --hero-ink:#ffffff;
+      --hero-subtle:#d7e1f1;
+      --hero-accent:#e6c66a;
+      --btn-active-bg:#e4c36a;
+      --btn-active-fg:#101a31;
+      --btn-hover-bg:#1e3152;
+      --focus:#f0cf72;
+      --link:#f0cf72;
+    }
+
+    /* ============================================================
+       BASE
+       ============================================================ */
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:var(--sans);
+      line-height:1.55;
+      background-image:radial-gradient(var(--grain) .6px,transparent .8px);
+      background-size:4px 4px;
+      transition:background-color .35s ease,color .35s ease;
+    }
+    .page { width:min(100% - 48px,1180px); margin:0 auto; }
+    a { color:var(--link); }
+    h1,h2,h3,.display,.essay-title,.essay-lede,.essay-body p,.essay-pullquote,.essay-coda,.alphabet,.numerals,blockquote,.md-render { font-family:var(--serif); }
+    .label,.eyebrow,.controls-label,footer {
+      color:var(--muted);
+      font-family:var(--sans);
+      font-size:.73rem;
+      font-weight:650;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+    }
+    main { padding:40px 0 72px; }
+    section { scroll-margin-top:24px; margin-top:58px; }
+    #specimen { margin-top:0; }
+    h2 { margin:0 0 16px; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:400; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    header {
+      position:relative;
+      padding:clamp(42px,8vw,96px) clamp(24px,6vw,76px) clamp(38px,6vw,70px);
+      overflow:hidden;
+      color:var(--hero-ink);
+      background:var(--royal);
+      background-image:linear-gradient(118deg,rgba(255,255,255,.06),transparent 52%),radial-gradient(rgba(255,255,255,.09) .6px,transparent .8px);
+      background-size:auto,4px 4px;
+      transition:background-color .35s ease,color .35s ease,opacity .9s ease;
+    }
+    header::after {
+      content:"W";
+      position:absolute;
+      right:.02em; bottom:-.34em;
+      color:rgba(255,255,255,.055);
+      font:400 clamp(18rem,46vw,38rem)/1 var(--serif);
+      letter-spacing:-.12em;
+      pointer-events:none;
+      transform:translateY(var(--wm-y,0px));
+      will-change:transform;
+    }
+    .eyebrow { position:relative; z-index:1; color:var(--hero-accent); }
+    h1 { position:relative; z-index:1; margin:22px 0 0; font-size:clamp(3.6rem,10vw,8.4rem); font-weight:400; letter-spacing:-.065em; line-height:.91; }
+    .deck { position:relative; z-index:1; max-width:42rem; margin:24px 0 0; color:var(--hero-subtle); font-family:var(--serif); font-size:clamp(1.2rem,2.6vw,1.75rem); }
+
+    /* Anchor nav */
+    .hero-nav { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:30px; }
+    .hero-nav a {
+      color:var(--hero-subtle);
+      font:600 .82rem var(--sans);
+      letter-spacing:.06em;
+      text-decoration:none;
+      text-transform:uppercase;
+      padding-bottom:3px;
+      border-bottom:1px solid transparent;
+      transition:color .2s ease,border-color .2s ease;
+    }
+    .hero-nav a:hover,.hero-nav a:focus-visible { color:var(--hero-accent); border-bottom-color:var(--hero-accent); }
+
+    /* Theme toggle */
+    .theme-toggle {
+      position:absolute; z-index:2; top:24px; right:24px;
+      display:inline-grid; place-items:center;
+      width:44px; height:44px; padding:0;
+      border:1px solid rgba(255,255,255,.42);
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+      color:var(--hero-ink);
+      backdrop-filter:blur(8px);
+      transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
+    }
+    .theme-toggle:hover { border-color:var(--hero-accent); background:rgba(255,255,255,.16); transform:translateY(-1px); }
+    .theme-toggle:focus-visible { outline-color:var(--hero-accent); }
+    .theme-icon { display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7; }
+
+    /* ============================================================
+       CONTROLS
+       ============================================================ */
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:26px; opacity:0; transform:translateY(6px); transition:opacity 1.1s ease, transform 1.1s ease; }
+    .controls.is-in { opacity:1; transform:none; }
+    .controls-label { margin-right:5px; }
+    button {
+      border:1px solid var(--rule);
+      border-radius:2px;
+      padding:9px 16px;
+      background:transparent;
+      color:var(--ink);
+      font:600 .88rem var(--sans);
+      cursor:pointer;
+      transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+    }
+    button[aria-pressed="true"] { border-color:var(--btn-active-bg); background:var(--btn-active-bg); color:var(--btn-active-fg); }
+    button:hover:not([aria-pressed="true"]) { background:var(--btn-hover-bg); }
+    button:focus-visible,a:focus-visible,textarea:focus-visible,.editable:focus { outline:3px solid var(--focus); outline-offset:3px; }
+
+    /* ============================================================
+       SPECIMEN (typewriter headline)
+       ============================================================ */
+    .specimen { position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:32px; align-items:start; padding:34px 0 42px; }
+    .specimen::before { content:""; position:absolute; top:0; left:0; right:0; height:1px; background:var(--rule); opacity:0; transition:opacity 1.1s ease; }
+    body.divider-in .specimen::before { opacity:1; }
+    .display-wrap { margin:0; font-size:clamp(2.8rem,7vw,6.6rem); letter-spacing:-.035em; line-height:1.14; }
+    .display { position:relative; display:inline; }
+    .display::after {
+      content:"";
+      display:inline-block;
+      width:.055em; height:.8em;
+      margin-left:.06em;
+      vertical-align:-.02em;
+      background:var(--gold);
+      opacity:0;
+    }
+    .display.cursor-on::after { opacity:1; animation:cursor-blink .85s steps(2,start) infinite; }
+    .display-hint {
+      display:inline-flex; align-items:center; gap:7px;
+      margin-left:.45em; vertical-align:baseline;
+      color:var(--muted);
+      font:500 clamp(.72rem,1.2vw,.86rem)/1.3 var(--sans);
+      letter-spacing:.04em;
+      opacity:0;
+      pointer-events:none;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .display-hint:not(.is-hidden) {
+      pointer-events:auto;
+      animation:hint-in 1.1s cubic-bezier(.2,.75,.25,1) both, hint-pulse 2.6s ease-in-out 1.6s infinite;
+    }
+    @keyframes hint-in { from { opacity:0; transform:translateY(5px); } to { opacity:.6; transform:translateY(0); } }
+    @keyframes hint-pulse { 0%,100% { opacity:.6; transform:scale(1); } 50% { opacity:.95; transform:scale(1.045); } }
+    .hint-cursor { width:14px; height:14px; fill:var(--gold-text); flex:none; transform-origin:35% 25%; animation:hint-click 1.9s ease-in-out infinite; }
+    @keyframes hint-click {
+      0%,55%,100% { transform:translate(0,0) scale(1); opacity:.75; }
+      65% { transform:translate(1px,2px) scale(.85); opacity:1; }
+      78% { transform:translate(0,0) scale(1); opacity:.9; }
+    }
+    .editable { border-radius:3px; cursor:text; }
+    .editable:hover { outline:1px dashed var(--rule); outline-offset:8px; }
+    .editable:focus { outline-offset:5px; }
+    @keyframes cursor-blink { to { visibility:hidden; } }
+
+    /* ============================================================
+       DRAGON ESSAY
+       ============================================================ */
+    .dragon-essay {
+      position:relative;
+      margin-top:22px;
+      padding:clamp(22px,5vw,54px);
+      overflow:hidden;
+      border:1px solid var(--rule);
+      background:var(--essay-wash);
+      transition:background .35s ease,border-color .35s ease;
+    }
+    .dragon-essay::before {
+      content:"";
+      position:absolute; inset:0; z-index:0;
+      background-image:radial-gradient(var(--grain) .6px,transparent .8px);
+      background-size:4px 4px;
+      opacity:.5;
+      pointer-events:none;
+    }
+    .dragon-essay::after {
+      content:"DRACO";
+      position:absolute; right:-12px; bottom:-70px;
+      color:var(--essay-mark);
+      font:700 clamp(8rem,23vw,19rem)/1 var(--serif);
+      letter-spacing:-.08em;
+      pointer-events:none;
+    }
+    .essay-kicker { position:relative; z-index:1; color:var(--gold-text); font-size:.78rem; font-weight:700; letter-spacing:.04em; }
+    .essay-title { position:relative; z-index:1; max-width:15ch; margin:14px 0 24px; font:400 clamp(2.8rem,8vw,7rem)/.98 var(--serif); letter-spacing:-.045em; }
+    .essay-title em { color:var(--gold); font-style:italic; }
+    .essay-lede { position:relative; z-index:1; max-width:48rem; margin:0; font:700 clamp(1.3rem,2.8vw,2.2rem)/1.35 var(--serif); }
+    .essay-body { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px; }
+    .essay-body p { margin:0; font:400 clamp(1.04rem,1.5vw,1.22rem)/1.75 var(--serif); }
+    .essay-body p + p { font-style:italic; }
+    .essay-pullquote { position:relative; z-index:1; max-width:48rem; margin:32px 0; padding-left:20px; border-left:3px solid var(--gold); font:italic 400 clamp(1.8rem,4vw,3.5rem)/1.2 var(--serif); }
+    .essay-coda { position:relative; z-index:1; margin:24px 0 0; font:italic 700 clamp(1.15rem,2vw,1.55rem)/1.5 var(--serif); }
+
+    /* ============================================================
+       MARKDOWN — live writer
+       ============================================================ */
+    .markdown-demo { margin-top:0; padding-top:0; border-top:none; }
+    .md-editor { margin-top:14px; padding:22px 24px; border:1px solid var(--rule); background:var(--surface); min-height:230px; font-family:var(--serif); transition:background-color .35s ease,border-color .35s ease; }
+    .md-render h1,.md-render h2,.md-render h3 { margin:0 0 8px; font-weight:400; }
+    .md-render h1 { font-size:2rem; }
+    .md-render h2 { font-size:1.7rem; }
+    .md-render h3 { font-size:1.5rem; }
+    .md-render p { margin:0 0 8px; font-size:1.06rem; line-height:1.55; }
+    .md-render ul { margin:0 0 8px; padding-left:1.2em; font-size:1.06rem; line-height:1.55; }
+    .md-render blockquote { margin:10px 0 0; padding:2px 0 2px 12px; border-left:2px solid var(--gold); color:var(--muted); font-size:1rem; }
+    .md-render strong { font-weight:700; }
+    .md-render em { font-style:italic; }
+    .md-active { margin-top:4px; min-height:1.55em; font-size:1.06rem; line-height:1.55; color:var(--ink); }
+    .md-caret { display:inline-block; width:.55em; height:1em; margin-left:2px; vertical-align:-.15em; background:var(--gold); animation:cursor-blink .75s steps(2,start) infinite; }
+
+    /* ============================================================
+       CHARACTERS + LICENSE
+       ============================================================ */
+    .alphabet,.numerals { overflow-wrap:anywhere; margin:18px 0 0; font-size:clamp(1.2rem,2.4vw,1.75rem); line-height:1.65; }
+    .license-note { max-width:58rem; margin:12px 0 0; color:var(--muted); font-family:var(--serif); font-size:1.08rem; }
+
+    footer { padding:20px 0 36px; border-top:1px solid var(--rule); letter-spacing:.01em; text-transform:none; }
+    .edit-hint { color:var(--muted); font-size:.82rem; }
+
+    /* ============================================================
+       MOTION — scroll reveal + type transitions
+       ============================================================ */
+    .fade-text { opacity:1; transform:none; }
+    html.js-motion .fade-text { opacity:0; transform:translateY(10px); }
+    html.js-motion .fade-text.is-visible { opacity:1; transform:translateY(0); animation:text-arrive 1.1s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes text-arrive { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    .display,.essay-title,.essay-lede,.essay-body p,.essay-pullquote,.essay-coda,.alphabet,.numerals { transition:color .35s ease,opacity .28s ease,transform .28s ease; }
+    .display.is-changing { opacity:.2; transform:translateY(5px); }
+    /* Sleek staggered hero entrance (only when motion is allowed) */
+    html.js-motion .hero-reveal { opacity:0; transform:translateY(22px); }
+    html.js-motion body.reveal-header .hero-reveal { animation:hero-rise .9s cubic-bezier(.16,.8,.3,1) forwards; }
+    html.js-motion body.reveal-header .theme-toggle.hero-reveal { animation-delay:.05s; }
+    html.js-motion body.reveal-header header .eyebrow.hero-reveal { animation-delay:.18s; }
+    html.js-motion body.reveal-header header h1.hero-reveal { animation-delay:.34s; }
+    html.js-motion body.reveal-header header .deck.hero-reveal { animation-delay:.5s; }
+    html.js-motion body.reveal-header header .hero-nav.hero-reveal { animation-delay:.66s; }
+    @keyframes hero-rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width:680px) {
+      .page { width:min(100% - 28px,1180px); }
+      header { padding-inline:22px; }
+      .theme-toggle { top:16px; right:16px; width:40px; height:40px; }
+      .specimen { grid-template-columns:1fr; gap:12px; }
+      .side-note { max-width:25rem; }
+      .essay-body { grid-template-columns:1fr; gap:16px; }
+      .rendered-row { grid-template-columns:1fr; gap:4px; }
+    }
+
+    /* ============================================================
+       INTRO — headline holds the first plane; scroll unlocks when written
+       ============================================================ */
+    html.intro { overflow:hidden; }
+    html.intro header { position:absolute; top:0; left:0; right:0; opacity:0; }
+    html.intro main { padding-top:0; }
+    html.intro footer, html.intro main > section:not(#specimen) { display:none; }
+    html.intro #specimen { min-height:100vh; display:flex; align-items:center; justify-content:center; margin-top:0; border-top:none; padding:0; }
+    html.intro .specimen { grid-template-columns:1fr; width:100%; }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      html.js-motion .fade-text { opacity:1; transform:none; animation:none; }
+      .hero-reveal { opacity:1 !important; transform:none !important; animation:none !important; }
+      .display.cursor-on::after { animation:none; opacity:1; }
+      .md-caret { animation:none; }
+      .display-hint:not(.is-hidden) { animation:none; opacity:.6; }
+      .controls { opacity:1; transform:none; transition:none; }
+      .hint-cursor { animation:none; opacity:.8; }
+    }
+
+    /* ============================================================
+       PRINT
+       ============================================================ */
+    @media print {
+      body { background:white; }
+      header { color:var(--ink); background:white; background-image:none; border-bottom:2px solid var(--royal); }
+      header .eyebrow,header .deck { color:var(--muted); }
+      header::after,.dragon-essay::before,.hero-nav,.theme-toggle,.controls,.edit-hint { display:none; }
+      .fade-text { opacity:1 !important; transform:none !important; }
+      .display::after,.md-caret { display:none; }
+      .page { width:100%; }
+    }
+  </style>
+  <script>
+    // Detect theme AND intro state before first paint (avoids a flash of the full page).
+    (function () {
+      try {
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+      try {
+        var seen = sessionStorage.getItem("wyrmIntroSeen") === "1";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.__wyrmIntro = !reduced && !seen;
+        if (window.__wyrmIntro) document.documentElement.classList.add("intro");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <button class="theme-toggle hero-reveal" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+      </button>
+      <div class="eyebrow hero-reveal">Four styles · OpenType + TrueType · v1.330</div>
+      <h1 class="hero-reveal">Wyrm<br>Oldstyle Pro</h1>
+      <p class="deck hero-reveal">A bookish oldstyle serif derived from Sorts Mill Goudy, with carefully customized spacing and a stronger companion weight.</p>
+      <nav class="hero-nav hero-reveal" aria-label="Specimen sections">
+        <a href="#specimen">Specimen</a>
+        <a href="#essay">Essay</a>
+        <a href="#markdown">Markdown</a>
+        <a href="#characters">Characters</a>
+        <a href="#license">License</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="specimen" aria-label="Specimen">
+        <div class="specimen">
+          <div>
+            <p class="display-wrap">
+              <span class="display editable cursor-on" id="headline" contenteditable="true" spellcheck="false" aria-label="Editable Wyrm Oldstyle Pro sample"></span><span class="display-hint is-hidden" id="headline-hint"><svg class="hint-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.2v14.9l3.6-3.4 2.2 5 2.2-1-2.2-4.9 4.9-.5z"/></svg>click and edit it yourself</span>
+            </p>
+            <div class="controls" id="style-controls" aria-label="Preview style controls">
+              <span class="controls-label">Preview style</span>
+              <button type="button" data-weight="400" data-style="normal" aria-pressed="true">Regular</button>
+              <button type="button" data-weight="400" data-style="italic" aria-pressed="false">Italic</button>
+              <button type="button" data-weight="700" data-style="normal" aria-pressed="false">Bold</button>
+              <button type="button" data-weight="700" data-style="italic" aria-pressed="false">Bold Italic</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="essay" aria-label="Dragon essay">
+        <div class="label fade-text">Rendered text</div>
+        <article class="dragon-essay fade-text" aria-label="A short dragon essay typeset in the Wyrm Oldstyle Pro family">
+          <div class="essay-kicker fade-text">A field note from the old country</div>
+          <h3 class="essay-title fade-text">On the <em>nature</em><br>of dragons</h3>
+          <p class="essay-lede fade-text">A dragon is not merely a creature of flame. It is a keeper of deep time: patient as stone, watchful as the winter stars.</p>
+          <div class="essay-body">
+            <p class="fade-text">It sleeps beneath the mountain not from weakness, but from wisdom. Above, kingdoms rise and vanish; roads are laid, forgotten, and swallowed by pine. The dragon hears each age pass like rain upon the roof of the world.</p>
+            <p class="fade-text">When at last it opens one golden eye, the valley remembers its first name. Smoke threads the ravines. Even the river, hurrying seaward, seems to pause and listen.</p>
+          </div>
+          <blockquote class="essay-pullquote fade-text">“Some treasures are guarded. Others are simply waiting for the world to grow worthy of them.”</blockquote>
+          <p class="essay-coda fade-text">And so the old wyrm keeps its counsel—until the hour when silence must become thunder.</p>
+        </article>
+      </section>
+
+      <section id="markdown" aria-label="Markdown, written live">
+        <div class="markdown-demo fade-text">
+          <div class="label">Markdown, live</div>
+          <div class="md-editor" id="md-editor" aria-label="Markdown being written with live preview">
+            <div class="md-render" id="md-render"></div>
+            <div class="md-active"><span class="md-raw" id="md-raw"></span><span class="md-caret" id="md-caret" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="characters" aria-labelledby="characters-title">
+        <h2 class="fade-text" id="characters-title">Letters &amp; figures</h2>
+        <p class="alphabet fade-text">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>Æ Œ æ œ À Á Â Ã Ä Å Ç È É Ê Ë Ì Í Î Ï Ñ Ò Ó Ô Õ Ö Ø Ù Ú Û Ü Ý</p>
+        <p class="numerals fade-text">0123456789 &nbsp; ½ ⅓ ¼ ¾ &nbsp; € £ ¥ $ &nbsp; ! ? &amp; @ # % * ( ) [ ] { }</p>
+      </section>
+
+      <section id="license" aria-labelledby="license-title">
+        <h2 class="fade-text" id="license-title">Open Font License</h2>
+        <p class="license-note fade-text">Wyrm Oldstyle Pro is distributed under the SIL Open Font License, Version 1.1. You may use, study, modify, embed, and redistribute the font under the license terms. The font software may not be sold by itself; modified versions must retain the OFL and respect any applicable Reserved Font Name. The supplied package carries the original attribution to Barry Schwartz (2010). This is a concise summary, not a substitute for the complete license: <a href="OFL.txt">read OFL.txt</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      Wyrm Oldstyle Pro v1.330 · Derived from Sorts Mill Goudy · SIL Open Font License 1.1 · <a href="OFL.txt">License</a>
+      <span class="edit-hint"> · The large headline can be edited in place.</span>
+    </footer>
+  </div>
+
+  <script>
+    // Enable motion-gated classes only when the user allows animation.
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!prefersReducedMotion.matches) document.documentElement.classList.add("js-motion");
+
+    const headline = document.querySelector("#headline");
+    const headlineHint = document.querySelector("#headline-hint");
+    const styleControls = document.querySelector("#style-controls");
+    const buttons = [...document.querySelectorAll("[data-weight]")];
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeIcon = themeToggle.querySelector(".theme-icon");
+    const mdRender = document.querySelector("#md-render");
+    const mdRaw = document.querySelector("#md-raw");
+    const mdCaret = document.querySelector("#md-caret");
+    const mdActive = document.querySelector(".md-active");
+
+    const headlineText = "Beneath the mountain, the ancient wyrm awakes.";
+    const markdownText = "### A Letter to Those Who Pass Below\n\nYou burn so quickly, I thought — I would teach you to burn gently.\n\nThe world keeps asking me for wisdom, and I keep answering in weather. Let me try in words, once, for you.\n\n**Learn to see as I see:**\n\n- The mountain is not standing against you; it is waiting with you\n- The river is not fleeing; it is practicing patience\n- The night is not empty; it is making room\n\nYou measure your lives in minutes and call them long. I measure mine in snowfalls and call them brief. Neither of us is wrong; only the ruler differs.\n\nSo take up my slow ruler. Before you answer, let the question settle. Before you build, let the valley reply. Before you win, ask what the winning was for.\n\n> “I do not ask you to live as long as I do,” I write. “Only to look as long as I look.”\n\nThe page is long, but you are not. Read it anyway — that is how the short learn the eternal: one honest sentence at a time.";
+
+    // ---------- Safe inline Markdown -> DOM nodes (no innerHTML) ----------
+    function inlineNodes(text) {
+      const nodes = [];
+      const re = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+      let last = 0, m;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) nodes.push(document.createTextNode(text.slice(last, m.index)));
+        const tok = m[0];
+        if (tok.startsWith("**")) {
+          const strong = document.createElement("strong");
+          strong.textContent = tok.slice(2, -2);
+          nodes.push(strong);
+        } else {
+          const em = document.createElement("em");
+          em.textContent = tok.slice(1, -1);
+          nodes.push(em);
+        }
+        last = re.lastIndex;
+      }
+      if (last < text.length) nodes.push(document.createTextNode(text.slice(last)));
+      return nodes;
+    }
+
+    // ---------- Render complete Markdown lines into block nodes ----------
+    function renderBlocks(lines) {
+      const nodes = [];
+      let list = null, quoteLines = [];
+      const flushList = () => { if (list) { nodes.push(list); list = null; } };
+      const flushQuote = () => {
+        if (!quoteLines.length) return;
+        const q = document.createElement("blockquote");
+        const p = document.createElement("p");
+        inlineNodes(quoteLines.join(" ")).forEach(n => p.appendChild(n));
+        q.appendChild(p);
+        nodes.push(q);
+        quoteLines = [];
+      };
+      for (const raw of lines) {
+        const line = raw.replace(/\s+$/, "");
+        if (!line.trim()) { flushList(); flushQuote(); continue; }
+        if (line.startsWith("### ")) {
+          flushList(); flushQuote();
+          const h = document.createElement("h3");
+          inlineNodes(line.slice(4)).forEach(n => h.appendChild(n));
+          nodes.push(h);
+        } else if (line.startsWith("## ")) {
+          flushList(); flushQuote();
+          const h = document.createElement("h2");
+          inlineNodes(line.slice(3)).forEach(n => h.appendChild(n));
+          nodes.push(h);
+        } else if (line.startsWith("# ")) {
+          flushList(); flushQuote();
+          const h = document.createElement("h1");
+          inlineNodes(line.slice(2)).forEach(n => h.appendChild(n));
+          nodes.push(h);
+        } else if (line.startsWith("> ")) {
+          flushList();
+          quoteLines.push(line.slice(2));
+        } else if (line.startsWith("- ")) {
+          flushQuote();
+          if (!list) list = document.createElement("ul");
+          const li = document.createElement("li");
+          inlineNodes(line.slice(2)).forEach(n => li.appendChild(n));
+          list.appendChild(li);
+        } else {
+          flushList(); flushQuote();
+          const p = document.createElement("p");
+          inlineNodes(line).forEach(n => p.appendChild(n));
+          nodes.push(p);
+        }
+      }
+      flushList(); flushQuote();
+      return nodes;
+    }
+
+    // Live preview: finished lines render in place; the line being written stays raw with the caret.
+    function livePreview(typed, done) {
+      if (done) {
+        mdRender.replaceChildren(...renderBlocks(typed.split("\n")));
+        mdRaw.textContent = "";
+        mdActive.style.display = "none";
+        const last = mdRender.lastElementChild;
+        if (last) last.appendChild(mdCaret);
+        return;
+      }
+      const lines = typed.split("\n");
+      const active = lines.pop();
+      mdRender.replaceChildren(...renderBlocks(lines));
+      mdRaw.textContent = active;
+      mdActive.style.display = "";
+      if (mdCaret.parentNode !== mdActive) mdActive.appendChild(mdCaret);
+    }
+
+    // ---------- Scroll reveal (ordered top→bottom, left→right; header leads the first batch) ----------
+    let revealBase = 1600;
+    function observeReveals() {
+      const items = [...document.querySelectorAll(".fade-text:not(.is-visible)")];
+      if (!items.length) return;
+      if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+        items.forEach(item => item.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, active) => {
+        const visible = entries
+          .filter(e => e.isIntersecting && !e.target.classList.contains("is-visible"))
+          .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left));
+        if (!visible.length) return;
+        const base = revealBase; revealBase = 0;
+        visible.forEach((entry, i) => {
+          active.unobserve(entry.target);
+          window.setTimeout(() => entry.target.classList.add("is-visible"), base + i * 120);
+        });
+      }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+      items.forEach(item => observer.observe(item));
+    }
+
+    // ---------- Human-like typewriter (random jitter + optional dramatic pause) ----------
+    function typeHuman(target, text, base, jitter, pauseAtLen, pauseMs, onComplete) {
+      if (prefersReducedMotion.matches) {
+        target.textContent = text;
+        if (onComplete) onComplete();
+        return;
+      }
+      let i = 0;
+      const tick = () => {
+        target.textContent = text.slice(0, i);
+        i += 1;
+        if (i > text.length) { if (onComplete) onComplete(); return; }
+        let d = base + Math.random() * jitter;
+        if (text[i - 1] === "\n") d += 140;               // breathe at line breaks
+        if (pauseAtLen && i === pauseAtLen) d += pauseMs; // the "wyrm …" beat
+        window.setTimeout(tick, d);
+      };
+      tick();
+    }
+
+    // ---------- Wire up ----------
+    // The intro class is applied pre-paint by the head script on <html>; reuse that decision.
+    let seenIntro = false;
+    try { seenIntro = sessionStorage.getItem("wyrmIntroSeen") === "1"; } catch (e) {}
+    const runIntro = window.__wyrmIntro !== undefined ? !!window.__wyrmIntro : (!prefersReducedMotion.matches && !seenIntro);
+
+    function finishIntro() {
+      if (!document.documentElement.classList.contains("intro")) return;
+      const spec = document.querySelector(".specimen");
+      const before = spec.getBoundingClientRect().top;
+      document.documentElement.classList.remove("intro");
+      // Header returns to flow; glide the headline from its centered spot to its final place.
+      const after = spec.getBoundingClientRect().top;
+      const delta = before - after;
+      if (Math.abs(delta) > 4 && !prefersReducedMotion.matches) {
+        spec.style.transition = "none";
+        spec.style.transform = "translateY(" + delta + "px)";
+        void spec.offsetHeight;
+        spec.style.transition = "transform .9s cubic-bezier(.25,.8,.3,1)";
+        spec.style.transform = "translateY(0)";
+        window.setTimeout(() => { spec.style.transition = ""; spec.style.transform = ""; }, 950);
+      }
+      document.body.classList.add("reveal-header");
+      try { sessionStorage.setItem("wyrmIntroSeen", "1"); } catch (e) {}
+      window.setTimeout(() => document.body.classList.add("divider-in"), 250);
+    }
+
+    // Markdown: write it out like an editor, rendering finished lines live.
+    function typeMarkdown() {
+      if (prefersReducedMotion.matches) { livePreview(markdownText, true); return; }
+      let i = 0;
+      const tick = () => {
+        if (i <= markdownText.length) {
+          livePreview(markdownText.slice(0, i), false);
+          const ch = markdownText[i - 1];
+          i += 1;
+          let d = 14 + Math.random() * 26;
+          if (ch === "\n") d += 160;
+          window.setTimeout(tick, d);
+        } else {
+          livePreview(markdownText, true);
+        }
+      };
+      tick();
+    }
+    // Write the Markdown only when the pane scrolls into view, so the writing is visible.
+    function startMarkdownWhenVisible() {
+      const pane = document.querySelector(".markdown-demo");
+      if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) { typeMarkdown(); return; }
+      let started = false;
+      const io = new IntersectionObserver((entries) => {
+        if (started) return;
+        if (entries.some(e => e.isIntersecting)) { started = true; io.disconnect(); typeMarkdown(); }
+      }, { threshold: .25 });
+      io.observe(pane);
+    }
+    startMarkdownWhenVisible();
+
+    // Reserve the headline's final height so wrapping while typing never shifts the page.
+    (function reserveHeadlineHeight() {
+      const wrap = document.querySelector(".display-wrap");
+      const remeasure = () => {
+        const cur = headline.textContent;
+        headline.textContent = headlineText;
+        const h = wrap.offsetHeight;
+        headline.textContent = cur;
+        wrap.style.minHeight = h + "px";
+      };
+      remeasure();
+      window.addEventListener("resize", remeasure);
+    })();
+
+    // Headline typewriter: human-like random letter delays, no held beat.
+    // Reveal order: hint first, then preview-style options, then the header, then the rest.
+    // Returning visitors skip straight to the settled page.
+    if (runIntro) {
+      typeHuman(headline, headlineText, 46, 60, 0, 0, () => {
+        if (document.activeElement !== headline) headlineHint.classList.remove("is-hidden");
+        window.setTimeout(() => styleControls.classList.add("is-in"), 500);
+        window.setTimeout(finishIntro, 1000);
+      });
+    } else {
+      headline.textContent = headlineText;
+      headlineHint.classList.remove("is-hidden");
+      styleControls.classList.add("is-in");
+      document.body.classList.add("reveal-header");
+      document.body.classList.add("divider-in");
+      revealBase = 0;
+    }
+    headline.addEventListener("focus", () => {
+      headline.classList.remove("cursor-on");
+      headlineHint.classList.add("is-hidden");
+    });
+    headlineHint.addEventListener("click", () => headline.focus());
+
+    // Style switcher.
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const apply = () => {
+          headline.style.fontWeight = button.dataset.weight;
+          headline.style.fontStyle = button.dataset.style;
+          headline.classList.remove("is-changing");
+        };
+        headline.classList.add("is-changing");
+        if (prefersReducedMotion.matches) apply();
+        else window.setTimeout(apply, 140);
+        for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+      });
+    }
+
+    // Theme: follow the system theme by default; the toggle overrides it for this visit.
+    let themeManual = false;
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      themeIcon.innerHTML = dark
+        ? '<path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"></path>'
+        : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+    }
+    themeToggle.addEventListener("click", () => {
+      themeManual = true;
+      setTheme(document.documentElement.dataset.theme !== "dark");
+    });
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    setTheme(document.documentElement.dataset.theme === "dark");
+    systemDark.addEventListener("change", (e) => { if (!themeManual) setTheme(e.matches); });
+
+    // Gentle parallax drift on the hero watermark for depth.
+    const headerEl = document.querySelector("header");
+    function heroParallax() {
+      if (prefersReducedMotion.matches) return;
+      const limit = headerEl.offsetHeight;
+      const y = Math.min(window.scrollY, limit);
+      headerEl.style.setProperty("--wm-y", (y * 0.16).toFixed(1) + "px");
+    }
+    window.addEventListener("scroll", () => requestAnimationFrame(heroParallax), { passive: true });
+    heroParallax();
+
+    // Start reveals after layout settles.
+    observeReveals();
+  </script>
+</body>
+</html>
